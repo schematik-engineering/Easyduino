@@ -95,6 +95,7 @@
 			)
 			(layer "B.Mask"
 				(type "Bottom Solder Mask")
+				(color "#D25002FF")
 				(thickness 0.01)
 			)
 			(layer "B.Paste"
