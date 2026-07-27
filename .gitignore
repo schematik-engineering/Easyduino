@@ -16,3 +16,8 @@ _autosave-*
 *-save.pro
 *-save.kicad_pcb
 fp-info-cache
+
+# Generated Blender rendering assets
+/ESP32S3/media/rendering/*.glb
+/ESP32S3/media/rendering/*.mp4
+/ESP32S3/media/rendering/preview/
