@@ -431,6 +431,27 @@ def outlines():
     linestyle.thickness = 1.35
 
 
+def compositor():
+    tree = bpy.data.node_groups.new("CelEdgeComposite", "CompositorNodeTree")
+    tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    layers = tree.nodes.new("CompositorNodeRLayers")
+    sobel = tree.nodes.new("CompositorNodeFilter")
+    sobel.inputs["Type"].default_value = "Sobel"
+    sobel.inputs["Factor"].default_value = 1.0
+    invert = tree.nodes.new("CompositorNodeInvert")
+    invert.inputs["Factor"].default_value = 1.0
+    mix = tree.nodes.new("ShaderNodeMixRGB")
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 0.15
+    output = tree.nodes.new("NodeGroupOutput")
+    tree.links.new(layers.outputs["Image"], sobel.inputs["Image"])
+    tree.links.new(sobel.outputs["Image"], invert.inputs["Color"])
+    tree.links.new(layers.outputs["Image"], mix.inputs["Color1"])
+    tree.links.new(invert.outputs["Color"], mix.inputs["Color2"])
+    tree.links.new(mix.outputs["Color"], output.inputs["Image"])
+    bpy.context.scene.compositing_node_group = tree
+
+
 def render_settings():
     scene = bpy.context.scene
     low_quality = PREVIEW or DRAFT
@@ -456,8 +477,9 @@ def render_settings():
 
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
-    scene.view_settings.exposure = -0.10
+    scene.view_settings.exposure = 0.60
     outlines()
+    compositor()
 
     if PREVIEW:
         scene.render.image_settings.file_format = "PNG"
