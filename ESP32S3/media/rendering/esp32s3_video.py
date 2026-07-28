@@ -45,7 +45,7 @@ DRAFT = "--draft" in sys.argv
 FPS = 30
 F_START = 1
 F_HOLD_IN = 45
-F_EXPLODE = 150
+F_EXPLODE = 105
 F_END = 360
 
 LIFT_BASE = 3.5
@@ -477,7 +477,7 @@ def render_settings():
 
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
-    scene.view_settings.exposure = 0.60
+    scene.view_settings.exposure = 1.00
     outlines()
     compositor()
 
@@ -545,6 +545,8 @@ def render():
 
 
 def main():
+    if F_EXPLODE - F_HOLD_IN != 2 * FPS:
+        raise RuntimeError("the component explosion must last exactly two seconds")
     clear()
     rig, size = import_board()
     apply_board_materials(rig)
