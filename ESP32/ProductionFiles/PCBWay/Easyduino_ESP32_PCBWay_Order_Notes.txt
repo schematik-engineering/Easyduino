@@ -1,0 +1,38 @@
+Easyduino ESP32 - PCBWay quote and engineering notes
+
+PCB fabrication
+- Quantity: enter the desired quote quantity.
+- Board type: single board, no panelization requested.
+- Finished board size: approximately 28.52 mm x 48.04 mm.
+- Layers: 4.
+- Base material: FR-4.
+- Finished thickness: 1.60 mm.
+- Copper weight: 1 oz on all four copper layers.
+- Solder mask: PCBWay orange, both sides.
+- Silkscreen: white, front side. No meaningful bottom-side silkscreen artwork.
+- Surface finish: ENIG / immersion gold, lead-free.
+- Minimum finished copper: use the supplied Gerber data without scaling.
+
+Stackup and impedance
+- The short USB differential pair is designed for 90 ohm differential impedance.
+- Please enable impedance control and have PCBWay engineering review the stackup and
+  trace geometry before fabrication.
+- The design's nominal stackup is 0.10 mm prepreg / 1.24 mm core / 0.10 mm prepreg
+  with 0.035 mm copper on each layer, totaling 1.60 mm.
+- Please send the proposed production stackup and any required trace-width/spacing
+  adjustment for approval before manufacturing. Do not silently alter the routing.
+
+Assembly
+- Top-side SMT assembly only: 28 placements, no bottom-side components.
+- BOM and centroid coordinates are supplied in millimetres.
+- U4 (ESP32-DevKitC) is a mechanical/reference footprint that defines the board
+  outline, header holes and pin labels. It is NOT a component to source or assemble.
+- Observe polarity/orientation for C5/C7/C8, D1/D2, U1 and U2.
+- No firmware programming, functional test fixture, conformal coating or box build is
+  included unless quoted separately.
+- Please contact the customer before substituting any part.
+
+Upload guidance
+- For a bare-PCB quote, upload Easyduino_ESP32_PCBWay_Gerbers.zip.
+- For PCBA, also upload the BOM, CPL/centroid and assembly drawing from this package.
+- Orange solder mask is a PCBWay Advanced PCB option and may add cost/lead time.
